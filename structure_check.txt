@@ -1,0 +1,4 @@
+total 8
+drwxr-xr-x 2 sanjana sanjana 4096 Jul 31 04:02 scripts
+-rw-r--r-- 1 sanjana sanjana    0 Jul 31 04:25 structure_check.txt
+drwxr-xr-x 2 sanjana sanjana 4096 Jul 31 04:02 tcad_sims

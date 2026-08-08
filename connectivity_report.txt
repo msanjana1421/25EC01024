@@ -1,0 +1,71 @@
+{
+  # 1. Internet Check
+  if ping -c 1 -W 2 google.com >/dev/null 2>&1; then
+    echo "Step 1: Internet Check - Passed"
+  else
+    echo "Step 1: Internet Check - Failed"
+  fi
+
+  # 2. Ping 14.139.1.126
+  if ping -c 1 -W 2 14.139.1.126 >/dev/null 2>&1; then
+    echo "Step 2: Ping 14.139.1.126 - Passed"
+  else
+    echo "Step 2: Ping 14.139.1.126 - Failed"
+  fi
+
+  # 3. Whitelist Check
+  if curl -s --connect-timeout 3 http://14.139.1 >/dev/null; then
+    echo "Step 3: Whitelist Check - Passed"
+  else
+    echo "Step 3: Whitelist Check - Failed"
+  fi
+
+  # 4. Netcat Port Checks
+  if nc -vz -w 2 14.139.1.126 5280 >/dev/null 2>&1 && \
+     nc -vz -w 2 14.139.1.126 5281 >/dev/null 2>&1 && \
+     nc -vz -w 2 14.139.1.126 5282 >/dev/null 2>&1; then
+    echo "Step 4: Port Checks (5280, 5281, 5282) - Passed"
+  else
+    FAILED_PORTS=""
+    nc -vz -w 2 14.139.1.126 5280 >/dev/null 2>&1 || FAILED_PORTS="5280"
+    nc -vz -w 2 14.139.1.126 5281 >/dev/null 2>&1 || FAILED_PORTS="${FAILED_PORTS:+$FAILED_PORTS, }5281"
+    nc -vz -w 2 14.139.1.126 5282 >/dev/null 2>&1 || FAILED_PORTS="${FAILED_PORTS:+$FAILED_PORTS, }5282"
+    echo "Step 4: Port Checks (5280, 5281, 5282) - Failed (Failed on port: $FAILED_PORTS)"
+  fi
+} > connectivity_report.txt
+DESKTOP-N5E60AC:/mnt/c/25EC01029# cat connectivity_report.txt
+{
+# 1. Internet Check
+if ping -c 1 -W 2 google.com >/dev/null 2>&1; then
+    echo "Step 1: Internet Check - Passed"
+else
+    echo "Step 1: Internet Check - Failed"
+fi
+
+# 2. Ping Target IP
+if ping -c 1 -W 2 14.139.1.126 >/dev/null 2>&1; then
+    echo "Step 2: Ping 14.139.1.126 - Passed"
+else
+    echo "Step 2: Ping 14.139.1.126 - Failed"
+fi
+
+# 3. Whitelist Check (Fixed IP Address)
+if curl -s --connect-timeout 3 http://14.139.1.126 >/dev/null; then
+    echo "Step 3: Whitelist Check - Passed"
+else
+    echo "Step 3: Whitelist Check - Failed"
+fi
+
+# 4. Netcat Port Checks (Fixed Variable Assignment)
+if nc -vz -w 2 14.139.1.126 5280 >/dev/null 2>&1 && \
+   nc -vz -w 2 14.139.1.126 5281 >/dev/null 2>&1 && \
+   nc -vz -w 2 14.139.1.126 5282 >/dev/null 2>&1; then
+    echo "Step 4: Port Checks (5280, 5281, 5282) - Passed"
+else
+    FAILED_PORTS=""
+    nc -vz -w 2 14.139.1.126 5280 >/dev/null 2>&1 || FAILED_PORTS="5280"
+    nc -vz -w 2 14.139.1.126 5281 >/dev/null 2>&1 || FAILED_PORTS="${FAILED_PORTS:+$FAILED_PORTS, }5281"
+    nc -vz -w 2 14.139.1.126 5282 >/dev/null 2>&1 || FAILED_PORTS="${FAILED_PORTS:+$FAILED_PORTS, }5282"
+    echo "Step 4: Port Checks (5280, 5281, 5282) - Failed (Failed on ports: $FAILED_PORTS)"
+fi
+} > connectivity_report.txt
