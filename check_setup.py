@@ -14,3 +14,4 @@ plt.xlabel("x"); plt.ylabel("x squared")
 plt.grid(True)
 plt.savefig("setup_test.png", dpi=300)
 
+print("Roll number:25EC01024")
